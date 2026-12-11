@@ -60,6 +60,9 @@ jobs:
       - name: Update dependencies
         run: pnpm update
 
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile=false
+
       - name: Format code
         run: pnpm format
 
