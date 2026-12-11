@@ -1,6 +1,6 @@
 import { clearAllCookies } from "@/lib/utils";
 
-import { execute } from ".";
+import { execute, getHiddenInput } from ".";
 
 execute({
   usernameField: "user",
@@ -11,6 +11,13 @@ execute({
     window.location.pathname,
   postFunc: async (res) => {
     window.location.href = (await res.json()).url;
+  },
+  isFormData: false,
+  extendFields(formData) {
+    formData.append(
+      "__RequestVerificationToken",
+      getHiddenInput('input[name="__RequestVerificationToken"]'),
+    );
   },
   conditionFunc: async () => {
     try {
