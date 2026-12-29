@@ -8,7 +8,7 @@ execute({
     window.location.href = window.location.origin;
   },
   extendFields(formData) {
-    formData.append("logintoken", getHiddenInput('input[name="logintoken"]'))
+    formData.append("logintoken", getHiddenInput('input[name="logintoken"]'));
   },
   conditionFunc: async () => {
     // @ts-expect-error M is global on TDTU elearning
