@@ -1,11 +1,14 @@
-import { execute } from ".";
+import { execute, getHiddenInput } from ".";
 
 execute({
   usernameField: "username",
   passwordField: "password",
   url: "https://elearning.tdtu.edu.vn/login/index.php",
   postFunc: async () => {
-    window.location.href = window.location.origin + "/my";
+    window.location.href = window.location.origin;
+  },
+  extendFields(formData) {
+    formData.append("logintoken", getHiddenInput('input[name="logintoken"]'))
   },
   conditionFunc: async () => {
     // @ts-expect-error M is global on TDTU elearning
